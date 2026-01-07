@@ -21,10 +21,12 @@ func runEditor() {
 		os.Exit(1)
 	}
 
+	defer termbox.Close()
+
+	termbox.Clear(termbox.ColorDefault, termbox.ColorDefault)
 	printMessage(0, 0, termbox.ColorDefault, termbox.ColorDefault, "now (abhi)")
 	termbox.Flush()
 	termbox.PollEvent()
-	termbox.Close()
 }
 
 func main() {
